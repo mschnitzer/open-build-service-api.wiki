@@ -53,7 +53,7 @@ puts api.about.revision
 
 Returns the name of the Build Service.
 
-**Return value:** DateTime
+**Return value:** DateTime or nil
 
 **Example:**
 
