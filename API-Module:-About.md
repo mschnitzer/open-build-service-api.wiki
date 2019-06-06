@@ -17,7 +17,7 @@ puts api.about
 
 Returns the title of the Build Service.
 
-**Return value:** String
+**Return value:** `String`
 
 **Example:**
 
@@ -29,7 +29,7 @@ puts api.about.title
 
 Returns the description of the Build Service.
 
-**Return value:** String
+**Return value:** `String`
 
 **Example:**
 
@@ -41,7 +41,7 @@ puts api.about.description
 
 Returns the revision (also known as the deployed version) of the Build Service.
 
-**Return value:** String
+**Return value:** `String`
 
 **Example:**
 
@@ -53,7 +53,7 @@ puts api.about.revision
 
 Returns the name of the Build Service.
 
-**Return value:** DateTime or nil
+**Return value:** `DateTime` or `nil`
 
 **Example:**
 
@@ -65,7 +65,7 @@ puts api.about.last_deployment
 
 Returns the git commit hash which is in use.
 
-**Return value:** String
+**Return value:** `String`
 
 **Example:**
 
@@ -77,7 +77,7 @@ puts api.about.commit
 
 Querys the information from the Build Service again and refreshes it.
 
-**Return value:** boolean (true)
+**Return value:** `boolean` (true)
 
 **Example:**
 
