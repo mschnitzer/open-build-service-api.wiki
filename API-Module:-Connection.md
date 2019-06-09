@@ -14,6 +14,15 @@ api = OpenBuildServiceAPI::Connection.new(username, password)
 
 The username and password have to match the credentials you haved used on that Build Service instance.
 
-### Available Options
+### Instance Method: `new`
 
-[will follow]
+Establishes a new connection to an API endpoint of an Open Build Service.
+
+**Arguments:**
+
+- `username`: Username under which the API requests will be performed
+- `password`: Password of the API user
+- `opts`: Hash of options to configure the API. Available Options:
+  * `api_endpoint`: `String` (default: https://api.opensuse.org)
+  * `ca_file`: `String` - path to a Certificate Authority file which should be used to verify the remote certificate
+  * `request_timeout`: `Integer` (default: 10) - defines the maximum of how long an API call can take to be executed (in case the remote server does not answer or takes too long)
