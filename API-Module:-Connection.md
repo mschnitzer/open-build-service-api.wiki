@@ -9,10 +9,10 @@ This module is being used to connect and authenticate to a Build Service instanc
 A simple connection to the main Build Service instance can be established via:
 
 ```ruby
-api = OpenBuildServiceAPI::Connection.new(username, password)
+api = OpenBuildServiceAPI::Connection.new(username, password, api_endpoint: 'https://api.opensuse.org')
 ```
 
-The username and password have to match the credentials you haved used on that Build Service instance.
+The username and password have to match the credentials you haved used on that Build Service instance. The `api_endpoint` does not need to be specified as the default is already `https://api.opensuse.org`. All options are [listed here](#instance-method-new).
 
 ### Instance Method: `new`
 
