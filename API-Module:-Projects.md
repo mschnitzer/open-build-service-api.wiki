@@ -1,0 +1,38 @@
+The `Projects` module allows you to create, modify, query, or delete Open Build Server source projects.
+
+## Introduction
+
+To access this module, establish a [new connection](https://github.com/mschnitzer/open-build-service-api/wiki/API-Module:-Connection#how-to-use) to an Open Build Service instance.
+
+## How to Use
+
+The module itself can be accessed through an `OpenBuildServiceAPI::Connection` object. In this guide we assume that the object `api` stores an `OpenBuildServiceAPI::Connection`.
+
+### Instance Method: `create(name, meta = nil)`
+
+Creates a new source project.
+
+**Arguments:**
+
+- `name`: name of your project (`String`)
+- `meta`: the meta definition of your project - leaving it empty lets the library create a default meta which will be used to create that project (`String` or `Nokogiri::XML`)
+
+**Example:**
+
+```ruby
+# depending on your permission you may only be able to create sub projects of your home project.
+# If you're an Admin you will be able to create a project in any namespace.
+project = api.projects.create('home:your_username:test123')
+```
+
+### Instance Method: `list()`
+
+Lists all available projects in this Open Build Service instance.
+
+**Example:**
+
+```ruby
+api.projects.list.each do |project|
+  puts project.name
+end
+```
