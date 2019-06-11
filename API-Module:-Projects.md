@@ -36,3 +36,21 @@ api.projects.list.each do |project|
   puts project.name
 end
 ```
+
+### Instance Method: `exists?(name)`
+
+Checks whether a project does already exist.
+
+**Arguments:**
+
+- `name`: name of the project (`String`)
+
+**Example:**
+
+```ruby
+if api.projects.exists?('home:test')
+  puts "I do exist"
+else
+  puts "This project name is still free."
+end
+```
