@@ -17,6 +17,16 @@ Creates a new source project.
 - `name`: name of your project (`String`)
 - `meta`: the meta definition of your project - leaving it empty lets the library create a default meta which will be used to create that project (`String` or `Nokogiri::XML`)
 
+**Return Value:**
+
+- `OpenBuildServiceAPI::Project` when the creation was successful
+
+**Possible Exceptions:**
+
+- `OpenBuildServiceAPI::ProjectCreationPermissionError` if the user has no permission to create this project
+- `OpenBuildServiceAPI::ProjectCreationFailedError` if the remote Open Build Service API didn't respond with HTTP status `200 OK`
+- `OpenBuildServiceAPI::ProjectAlreadyExistsError` if the project name has already been taken
+
 **Example:**
 
 ```ruby
