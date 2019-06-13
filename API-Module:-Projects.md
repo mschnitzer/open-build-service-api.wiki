@@ -17,9 +17,7 @@ Creates a new source project.
 - `name`: name of your project (`String`)
 - `meta`: the meta definition of your project - leaving it empty lets the library create a default meta which will be used to create that project (`String` or `Nokogiri::XML`)
 
-**Return Value:**
-
-- `OpenBuildServiceAPI::Project` when the creation was successful
+**Return Value:** `OpenBuildServiceAPI::Project` when the creation was successful
 
 **Possible Exceptions:**
 
@@ -66,5 +64,47 @@ if api.projects.exists?('home:test')
   puts "I do exist"
 else
   puts "This project name is still free."
+end
+```
+
+### Instance Method: `find(name)`
+
+Finds a project by its name.
+
+**Arguments:**
+
+- `name`: name of the project (`String`)
+
+**Return Value:** `OpenBuildServiceAPI::Project` or `nil`
+
+**Example:**
+
+```ruby
+project = api.projects.find('home:test')
+puts "#{project.name} has #{project.packages.size} packages."
+```
+
+### Instance Method: `find!(name)`
+
+Finds a project by its name or raises an exception if it does not exist.
+
+**Arguments:**
+
+- `name`: name of the project (`String`)
+
+**Return Value:** `OpenBuildServiceAPI::Project` or `nil`
+
+**Possible Exceptions:**
+
+- `OpenBuildServiceAPI::ProjectNotFoundError` if the project does not exist
+
+**Example:**
+
+```ruby
+begin
+  project = api.projects.find('home:test')"
+  puts "#{project.name} has #{project.packages.size} packages."
+rescue OpenBuildServiceAPI::ProjectNotFoundError
+  puts "project does not exist"
 end
 ```
