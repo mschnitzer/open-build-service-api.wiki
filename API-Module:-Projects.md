@@ -39,6 +39,8 @@ project = api.projects.create('home:your_username:test123')
 
 Lists all available projects in this Open Build Service instance.
 
+**Return Value:** `Array` (elements are an object of `OpenBuildServiceAPI::Project`)
+
 **Example:**
 
 ```ruby
@@ -54,6 +56,8 @@ Checks whether a project does already exist.
 **Arguments:**
 
 - `name`: name of the project (`String`)
+
+**Return Value:** `Boolean` (`true` or `false`)
 
 **Example:**
 
