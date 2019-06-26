@@ -124,7 +124,7 @@ When the meta definition is fetched, it will get cached. If you want to fetch it
 
 **Available Option Flags:**
 
-- `no_parse`: if this is set to `true`, it will prevent the function from returning a `Nokogiri::XML::Document` and let it return plaintext XML instead
+- `no_parse`: if this is set to `true`, it will prevent the function from returning a `Nokogiri::XML::Document` and let it return plaintext XML instead.
 
 **Return Value:** `Nokogiri::XML::Document` or `String`
 
@@ -139,4 +139,26 @@ puts package.meta(no_parse: true)
 
 puts "By default it will return a Nokogiri::XML::Document:"
 puts "Nokogiri::XML::Document => #{package.meta.is_a?(Nokogiri::XML::Document)}"
+```
+
+### Instance Method: `#rebuild!(repository=nil, arch=nil)`
+
+Triggers a rebuild of the sources. Alternatively a repository and an architecture can be specified to limit the rebuilding.
+
+**Arguments:**
+
+- `repository`: Optionally define the name of a repository which should be rebuild. Leaving it at `nil` will cause all repositories to rebuild. (`String`)
+- `arch`: Trigger a rebuild only for the given architecture. (`String`)
+
+**Return Value:** `Boolean` (true)
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+package.rebuild! # rebuilds everything
+package.rebuild!('openSUSE_Leap_15.1') # will rebuild the repository openSUSE_Leap_15.1
+package.rebuild!('openSUSE_Leap_15.1', 'x86_64') # will only rebuild the repository openSUSE_Leap_15.1 for architecture x86_64
 ```
