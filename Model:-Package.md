@@ -162,3 +162,18 @@ package.rebuild! # rebuilds everything
 package.rebuild!('openSUSE_Leap_15.1') # will rebuild the repository openSUSE_Leap_15.1
 package.rebuild!('openSUSE_Leap_15.1', 'x86_64') # will only rebuild the repository openSUSE_Leap_15.1 for architecture x86_64
 ```
+
+### Instance Method: `#rebuild_failed!`
+
+Triggers a rebuild of the sources for all repositories and architectures where the latest build has failed.
+
+**Return Value:** `Boolean` (true)
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+package.rebuild_failed!
+```
