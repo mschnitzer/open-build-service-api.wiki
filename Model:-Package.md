@@ -106,3 +106,26 @@ rescue OpenBuildServiceAPI::NoSourceServiceDefinedError => err
   puts err.to_s
 end
 ```
+
+### Instance Method: `#meta(opts = {})`
+
+Returns the meta definition of a source package container. This method accepts a hash of options as an argument. Please find below all available options.
+
+**Available Option Flags:**
+
+- `no_parse`: if this is set to `true`, it will prevent the function from returning a `Nokogiri::XML::Document` and let it return plaintext XML instead
+
+**Return Value:** `Nokogiri::XML::Document` or `String`
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+puts "my plaintext source package definition:"
+puts package.meta(no_parse: true)
+
+puts "By default it will return a Nokogiri::XML::Document:"
+puts "Nokogiri::XML::Document => #{package.meta.is_a?(Nokogiri::XML::Document)}"
+```
