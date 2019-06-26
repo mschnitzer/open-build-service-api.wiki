@@ -198,3 +198,49 @@ else
   puts "nothing has changed"
 end
 ```
+
+### Instance Method: `#save!`
+
+Saves all changes (e.g. title changes, meta changes, etc.) on the remote Build Server.
+
+**Return Value:** `Boolean` (true/false)
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+package.title = "new title"
+package.description = "new description"
+
+if package.save!
+  puts "successfully saved all changes!"
+else
+  puts "nothing has changed so far!"
+end
+```
+
+### Instance Method: `#delete!(message=nil)`
+
+Deletes this source package container from the Build Service.
+
+**Arguments:**
+
+- `message`: specifies a delete reason - this is optional (`String`)
+
+**Possible Exceptions:**
+
+- `OpenBuildServiceAPI::PackageDeletionPermissionError` when the API account does not have sufficient permissions to delete this source package.
+
+**Return Value:** `Boolean` (true)
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+package.delete!('die!')
+puts "package has been deleted"
+```
