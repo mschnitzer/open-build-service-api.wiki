@@ -82,3 +82,27 @@ package.save!
 
 puts "New package description: #{package.description}"
 ```
+
+### Instance Method: `#run_service!`
+
+Runs the defined source services on the remote Build Server. This will only work if the source package container has a `_service` file in place.
+
+**Return Value:** `Boolean` (true)
+
+**Possible Exceptions:**
+
+- `OpenBuildServiceAPI::NoSourceServiceDefinedError` when there is no `_service` file available in the source container
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+begin
+  package.run_service!
+  puts "triggered remote services"
+rescue OpenBuildServiceAPI::NoSourceServiceDefinedError => err
+  puts err.to_s
+end
+```
