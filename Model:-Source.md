@@ -8,6 +8,9 @@ The `Source` model always represents one single source file in a package contain
 * `md5_hash` (String): the md5 hash of that source file
 * `size` (Filesize): the file size of that source file
 * `updated_at` (Time): the last modified date of that source file
+
+### Relations
+
 * `package` ([OpenBuildServiceAPI::Package](https://github.com/mschnitzer/open-build-service-api/wiki/Model:-Package)): A relation to the package that owns this source file
 
 ### Instance Method: `#to_s`
