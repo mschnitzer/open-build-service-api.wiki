@@ -177,3 +177,24 @@ package = project.packages.find!('rubygem-passenger')
 
 package.rebuild_failed!
 ```
+
+### Instance Method: `#dirty?`
+
+Returns `true` when some meta information have changed (e.g. by chaning the title of a source package container) but it was not saved yet by calling `#save!`.
+
+**Return Value:** `Boolean` (true/false)
+
+**Example:**
+
+```ruby
+project = obs_api.project.find!('home:mschnitzer')
+package = project.packages.find!('rubygem-passenger')
+
+package.title = "a new title without saving it"
+
+if package.dirty?
+  puts "it seems something has changed. please call package.save!"
+else
+  puts "nothing has changed"
+end
+```
