@@ -25,6 +25,8 @@ puts "Source package name: #{package}"
 
 Returns the defined title of this source package container. The title is defined in the source container's meta file.
 
+When the meta definition is fetched, the title gets cached. If you want to fetch the title again from the API, you will have to call the `#reload!` method. (see below)
+
 **Return Value:** `String`
 
 **Example:**
@@ -55,6 +57,8 @@ puts "New package title: #{package.title}"
 ### Instance Method: `#description`
 
 Returns the defined description of this source package container. The description is defined in the source container's meta file.
+
+When the meta definition is fetched, the description gets cached. If you want to fetch the description again from the API, you will have to call the `#reload!` method. (see below)
 
 **Return Value:** `String`
 
@@ -110,6 +114,8 @@ end
 ### Instance Method: `#meta(opts = {})`
 
 Returns the meta definition of a source package container. This method accepts a hash of options as an argument. Please find below all available options.
+
+When the meta definition is fetched, it will get cached. If you want to fetch it again from the API, you will have to call the `#reload!` method. (see below)
 
 **Available Option Flags:**
 
