@@ -5,7 +5,12 @@ The `Package` model represents a source package container on the remote API serv
 ### Instance Attributes:
 
 * `name` (String): the name of that source package container
+
+### Relations
+
 * `project` ([OpenBuildServiceAPI::Project](https://github.com/mschnitzer/open-build-service-api/wiki/Model:-Project)): A relation to the project that owns this source package container
+* `sources`: A relation to the sources of this source package container
+* `binaries`: A relation to the built binaries of this source package container
 
 ### Instance Method: `#to_s`
 
